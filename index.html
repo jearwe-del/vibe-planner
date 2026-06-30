@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Summer Study Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background-decor decor-sun">☀️</div>
+  <div class="background-decor decor-palm">🌴</div>
+  <div class="background-decor decor-watermelon">🍉</div>
+
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Pastel Summer Study App</p>
+      <h1>🌴 Summer Study Planner</h1>
+      <p class="subtitle">포모도로 타이머, 학습 노트, 코드 메모, 이미지 갤러리를 한 곳에서 관리하세요.</p>
+    </div>
+    <div class="today-card">
+      <span>오늘</span>
+      <strong id="todayText">-</strong>
+    </div>
+  </header>
+
+  <main class="app-layout">
+    <section class="card timer-card">
+      <div class="section-title">
+        <div>
+          <p class="section-kicker">Focus Timer</p>
+          <h2>🍅 포모도로 타이머</h2>
+        </div>
+        <span class="beach-badge">🏖️ 집중 모드</span>
+      </div>
+
+      <div class="timer-display-wrap">
+        <div class="timer-display" id="timerDisplay">25:00</div>
+        <p id="timerModeText">집중 시간</p>
+      </div>
+
+      <div class="timer-settings">
+        <label>
+          집중
+          <input id="focusInput" type="number" min="1" value="25" />
+          분
+        </label>
+        <label>
+          짧은 휴식
+          <input id="shortBreakInput" type="number" min="1" value="5" />
+          분
+        </label>
+        <label>
+          긴 휴식
+          <input id="longBreakInput" type="number" min="1" value="15" />
+          분
+        </label>
+      </div>
+
+      <div class="timer-actions">
+        <button id="startTimerBtn" class="primary-btn">시작</button>
+        <button id="pauseTimerBtn" class="secondary-btn">일시정지</button>
+        <button id="resetTimerBtn" class="ghost-btn">초기화</button>
+      </div>
+
+      <div class="pomodoro-status">
+        <span>완료한 집중 세션</span>
+        <strong id="pomodoroCount">0</strong>
+      </div>
+    </section>
+
+    <section class="card markdown-card">
+      <div class="section-title">
+        <div>
+          <p class="section-kicker">Markdown Notes</p>
+          <h2>📝 마크다운 학습 노트</h2>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <input id="markdownTitle" type="text" placeholder="노트 제목을 입력하세요" />
+      </div>
+      <textarea id="markdownContent" rows="9" placeholder="# 오늘의 학습 내용\n- 배운 내용을 마크다운으로 정리하세요.\n**중요 내용**도 표시할 수 있어요."></textarea>
+
+      <div class="button-row">
+        <button id="saveMarkdownBtn" class="primary-btn">노트 저장</button>
+        <button id="clearMarkdownBtn" class="ghost-btn">입력 비우기</button>
+      </div>
+
+      <div class="preview-box">
+        <div class="preview-header">미리보기</div>
+        <div id="markdownPreview" class="markdown-preview empty-state">마크다운을 입력하면 이곳에 미리보기가 표시됩니다.</div>
+      </div>
+
+      <div class="list-panel">
+        <h3>저장된 마크다운 노트</h3>
+        <div id="markdownList" class="item-list"></div>
+      </div>
+    </section>
+
+    <section class="card code-card">
+      <div class="section-title">
+        <div>
+          <p class="section-kicker">Code Memo</p>
+          <h2>💻 코드 작성 메모</h2>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <input id="codeTitle" type="text" placeholder="코드 메모 제목" />
+        <select id="codeLanguage">
+          <option value="HTML">HTML</option>
+          <option value="CSS">CSS</option>
+          <option value="JavaScript">JavaScript</option>
+          <option value="Python">Python</option>
+          <option value="Java">Java</option>
+          <option value="C">C</option>
+          <option value="기타">기타</option>
+        </select>
+      </div>
+
+      <textarea id="codeContent" class="code-input" rows="12" placeholder="코드를 작성하세요."></textarea>
+
+      <div class="button-row">
+        <button id="saveCodeBtn" class="primary-btn">코드 저장</button>
+        <button id="copyCurrentCodeBtn" class="secondary-btn">현재 코드 복사</button>
+        <button id="clearCodeBtn" class="ghost-btn">입력 비우기</button>
+      </div>
+
+      <div class="list-panel">
+        <h3>저장된 코드 메모</h3>
+        <div id="codeList" class="item-list"></div>
+      </div>
+    </section>
+
+    <section class="card gallery-card">
+      <div class="section-title">
+        <div>
+          <p class="section-kicker">Image Gallery</p>
+          <h2>🖼️ 이미지 첨부 갤러리</h2>
+        </div>
+      </div>
+
+      <div class="gallery-upload">
+        <input id="imageTitle" type="text" placeholder="이미지 제목 또는 설명" />
+        <label class="file-label" for="imageInput">이미지 선택</label>
+        <input id="imageInput" type="file" accept="image/*" />
+        <button id="saveImageBtn" class="primary-btn">갤러리에 추가</button>
+      </div>
+
+      <p class="hint">이미지는 브라우저 저장소에 저장됩니다. 너무 큰 이미지를 많이 저장하면 용량 제한이 생길 수 있습니다.</p>
+
+      <div id="galleryGrid" class="gallery-grid"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>🌊 데이터는 현재 브라우저의 localStorage에 저장됩니다.</span>
+    <span id="saveStatus">저장 상태: 대기 중</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
